@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precise Age Calculator</title>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; font-family: 'Inter', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: #1e293b; padding: 2rem; border-radius: 1rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); width: 350px; text-align: center; }
+        h2 { margin-top: 0; color: #38bdf8; }
+        
+        input[type="date"] {
+            width: 100%; padding: 12px; margin: 20px 0; border-radius: 8px; border: 1px solid #334155;
+            background: #0f172a; color: white; font-size: 16px; box-sizing: border-box;
+        }
+        
+        button {
+            width: 100%; padding: 12px; background: #38bdf8; border: none; border-radius: 8px;
+            color: #0f172a; font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+        button:hover { background: #7dd3fc; }
+
+        #result { margin-top: 25px; line-height: 1.6; font-size: 1.1rem; }
+        .highlight { color: #38bdf8; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Age Calculator</h2>
+    <input type="date" id="birthdate">
+    <button onclick="calculateAge()">Calculate Age</button>
+    <div id="result">Enter your birthdate above</div>
+</div>
+
+<script>
+    function calculateAge() {
+        const birthInput = document.getElementById('birthdate').value;
+        if (!birthInput) return;
+
+        const birthDate = new Date(birthInput);
+        const today = new Date();
+
+        let years = today.getFullYear() - birthDate.getFullYear();
+        let months = today.getMonth() - birthDate.getMonth();
+        let days = today.getDate() - birthDate.getDate();
+
+        // Adjust if current month/day is before birth month/day
+        if (days < 0) {
+            months--;
+            // Get last day of the previous month
+            const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+            days += lastMonth.getDate();
+        }
+
+        if (months < 0) {
+            years--;
+            months += 12;
+        }
+
+        document.getElementById('result').innerHTML = `
+            You are <span class="highlight">${years}</span> years, <br>
+            <span class="highlight">${months}</span> months, and <br>
+            <span class="highlight">${days}</span> days old.
+        `;
+    }
+</script>
+
+</body>
+</html>

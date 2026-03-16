@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live List Filter</title>
+    <style>
+        body { background: #0f172a; color: white; font-family: sans-serif; display: flex; justify-content: center; padding-top: 50px; }
+        .container { width: 300px; background: #1e293b; padding: 20px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        
+        input { 
+            width: 100%; padding: 12px; margin-bottom: 20px; border-radius: 6px; 
+            border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box; 
+        }
+
+        ul { list-style: none; padding: 0; }
+        li { 
+            padding: 10px; border-bottom: 1px solid #334155; 
+            transition: background 0.2s; border-radius: 4px;
+        }
+        li:last-child { border-bottom: none; }
+        li:hover { background: #334155; }
+        
+        /* The logic relies on this class */
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Fruit Finder</h2>
+    <input type="text" id="searchBox" placeholder="Search fruits..." oninput="filterList()">
+    
+    <ul id="fruitList">
+        <li>Apple</li>
+        <li>Banana</li>
+        <li>Cherry</li>
+        <li>Dragonfruit</li>
+        <li>Elderberry</li>
+        <li>Fig</li>
+        <li>Grape</li>
+        <li>Honeydew</li>
+    </ul>
+</div>
+
+<script>
+    function filterList() {
+        const filter = document.getElementById('searchBox').value.toLowerCase();
+        const listItems = document.querySelectorAll('#fruitList li');
+
+        listItems.forEach(item => {
+            const text = item.textContent.toLowerCase();
+            // Check if the text includes the search term
+            if (text.includes(filter)) {
+                item.classList.remove('hidden');
+            } else {
+                item.classList.add('hidden');
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

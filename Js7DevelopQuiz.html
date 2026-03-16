@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Mode Quiz</title>
+    <style>
+        body { background: #0f172a; color: white; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .quiz-container { background: #1e293b; padding: 2rem; border-radius: 12px; width: 400px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); text-align: center; }
+        .options { display: grid; gap: 10px; margin-top: 20px; }
+        button { padding: 12px; background: #334155; border: 1px solid #475569; color: white; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+        button:hover { background: #475569; }
+        #feedback { margin-top: 15px; font-weight: bold; min-height: 24px; }
+        .correct { color: #4ade80; }
+        .incorrect { color: #f87171; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <div id="quiz-box">
+        <h2 id="question">Question Text</h2>
+        <div id="options" class="options"></div>
+        <div id="feedback"></div>
+    </div>
+    <div id="result-box" class="hidden">
+        <h2>Quiz Complete!</h2>
+        <p id="final-score"></p>
+        <button onclick="location.reload()">Restart</button>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        { q: "Which planet is known as the Red Planet?", a: ["Earth", "Mars", "Venus"], correct: 1 },
+        { q: "What is 5 + 7?", a: ["10", "11", "12"], correct: 2 },
+        { q: "Which language runs in the browser?", a: ["Java", "Python", "JavaScript"], correct: 2 }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        const feedback = document.getElementById('feedback');
+        feedback.textContent = "";
+        
+        const current = quizData[currentIdx];
+        document.getElementById('question').textContent = current.q;
+        
+        const optionsDiv = document.getElementById('options');
+        optionsDiv.innerHTML = "";
+        
+        current.a.forEach((option, i) => {
+            const btn = document.createElement('button');
+            btn.textContent = option;
+            btn.onclick = () => checkAnswer(i);
+            optionsDiv.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selected) {
+        const feedback = document.getElementById('feedback');
+        const correctIdx = quizData[currentIdx].correct;
+
+        if (selected === correctIdx) {
+            score++;
+            feedback.textContent = "Correct! 🎉";
+            feedback.className = "correct";
+        } else {
+            feedback.textContent = "Incorrect! ❌";
+            feedback.className = "incorrect";
+        }
+
+        // Delay next question so user can see feedback
+        setTimeout(() => {
+            currentIdx++;
+            if (currentIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }, 1000);
+    }
+
+    function showResults() {
+        document.getElementById('quiz-box').classList.add('hidden');
+        document.getElementById('result-box').classList.remove('hidden');
+        document.getElementById('final-score').textContent = `You scored ${score} out of ${quizData.length}`;
+    }
+
+    loadQuestion();
+</script>
+</body>
+</html>

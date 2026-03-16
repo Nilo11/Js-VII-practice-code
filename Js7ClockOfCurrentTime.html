@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Dark Clock</title>
+    <style>
+        body {
+            background-color: #0f0f0f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #00ff88;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        #clock {
+            font-size: 80px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+            background: #1a1a1a;
+            padding: 30px 50px;
+            border-radius: 15px;
+            border: 2px solid #333;
+            box-shadow: inset 0 0 10px #000;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="clock">00:00:00</div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            
+            // Fetch hours, minutes, and seconds
+            let h = now.getHours();
+            let m = now.getMinutes();
+            let s = now.getSeconds();
+
+            // Add leading zeros if numbers are less than 10
+            h = h < 10 ? "0" + h : h;
+            m = m < 10 ? "0" + m : m;
+            s = s < 10 ? "0" + s : s;
+
+            const timeString = `${h}:${m}:${s}`;
+            document.getElementById('clock').textContent = timeString;
+        }
+
+        // Call once immediately so there's no 1-second delay on load
+        updateClock();
+
+        // Update every 1000ms (1 second)
+        setInterval(updateClock, 1000);
+    </script>
+
+</body>
+</html>

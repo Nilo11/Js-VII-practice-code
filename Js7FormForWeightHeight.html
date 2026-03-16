@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <style>
+        body { background: #0f172a; color: white; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: #1e293b; padding: 2rem; border-radius: 1rem; width: 320px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.4); text-align: center; }
+        
+        input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #38bdf8; border: none; border-radius: 8px; color: #0f172a; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        
+        #result-container { margin-top: 20px; font-size: 1.2rem; }
+        
+        /* Category Colors */
+        .underweight { color: #facc15; } /* Yellow */
+        .normal { color: #4ade80; }      /* Green */
+        .overweight { color: #fb923c; }  /* Orange */
+        .obese { color: #f87171; }       /* Red */
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>BMI Calculator</h2>
+    <input type="number" id="weight" placeholder="Weight (kg)">
+    <input type="number" id="height" placeholder="Height (cm)">
+    <button onclick="calculateBMI()">Calculate</button>
+
+    <div id="result-container">
+        <div id="bmi-value">--</div>
+        <div id="category-text">Enter your details</div>
+    </div>
+</div>
+
+<script>
+    function calculateBMI() {
+        const weight = parseFloat(document.getElementById('weight').value);
+        const heightCm = parseFloat(document.getElementById('height').value);
+        const categoryDisplay = document.getElementById('category-text');
+        const bmiDisplay = document.getElementById('bmi-value');
+
+        if (weight > 0 && heightCm > 0) {
+            const heightM = heightCm / 100;
+            const bmi = (weight / (heightM * heightM)).toFixed(1);
+            
+            bmiDisplay.textContent = `Your BMI: ${bmi}`;
+            
+            // Remove previous classes
+            categoryDisplay.className = "";
+
+            if (bmi < 18.5) {
+                categoryDisplay.textContent = "Underweight";
+                categoryDisplay.classList.add("underweight");
+            } else if (bmi >= 18.5 && bmi <= 24.9) {
+                categoryDisplay.textContent = "Normal Weight";
+                categoryDisplay.classList.add("normal");
+            } else if (bmi >= 25 && bmi <= 29.9) {
+                categoryDisplay.textContent = "Overweight";
+                categoryDisplay.classList.add("overweight");
+            } else {
+                categoryDisplay.textContent = "Obese";
+                categoryDisplay.classList.add("obese");
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
